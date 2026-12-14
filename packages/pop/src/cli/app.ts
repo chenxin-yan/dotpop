@@ -1,6 +1,6 @@
-import { Crust, defineCommand } from "@crustjs/core";
-import { didYouMean, help, version } from "@crustjs/extensions";
-import { skill } from "@crustjs/skills";
+import { Crust, defineCommand, defineExtension, defineFlag } from "crustjs";
+import { didYouMean, help, version } from "crustjs/extensions";
+import { skills } from "crustjs/skills";
 import { ExportFormats, PopCategories } from "../schema/constants";
 import metadata from "../../package.json";
 import { print } from "./json";
@@ -29,13 +29,12 @@ const popFile = {
   required: true,
   description: "Path to a .pop template or document",
 } as const;
-const attachFlag = {
-  name: "attach",
+const attach = defineFlag({
   type: "string",
   multiple: true,
   description:
     "A file the operations reference, stored in the same batch; repeat for more. pop attachments ref prints its reference. Unshared documents remove unreferenced files on close; shared and library documents retain them",
-} as const;
+});
 const retrySection = {
   title: "Retries",
   body: "Mutations are never automatically replayed. After an unknown outcome, run pop get before issuing another edit. get saves and returns owner-accepted state; text still being typed in an open window is not included.",
@@ -54,10 +53,11 @@ const theme = {
     c
       .args(document)
       .flags({
-        name: "values",
-        type: "string",
-        required: true,
-        description: 'Colors as JSON, such as {"accent":"#335577"}',
+        values: {
+          type: "string",
+          required: true,
+          description: 'Colors as JSON, such as {"accent":"#335577"}',
+        },
       })
       .action(async ({ args, flags }) => (await documents()).themeSet(args.document, flags.values)),
   ),
@@ -67,7 +67,7 @@ const theme = {
     (c) =>
       c
         .args(document)
-        .flags({ name: "token", type: "string", description: "Color to reset; omit to reset all" })
+        .flags({ token: { type: "string", description: "Color to reset; omit to reset all" } })
         .action(async ({ args, flags }) =>
           (await documents()).themeReset(args.document, flags.token),
         ),
@@ -78,7 +78,7 @@ const theme = {
     (c) =>
       c
         .args(document)
-        .flags({ name: "output", type: "string", description: "File to write; omit to print" })
+        .flags({ output: { type: "string", description: "File to write; omit to print" } })
         .action(async ({ args, flags }) =>
           (await documents()).themeExport(args.document, flags.output),
         ),
@@ -108,9 +108,7 @@ export const app = new Crust("pop", {
     },
   ],
 })
-  .extend(version())
-  .extend(help())
-  .extend(didYouMean())
+  .extend(version(), help(), didYouMean())
   .add(
     defineCommand(
       "attachments",
@@ -144,7 +142,7 @@ export const app = new Crust("pop", {
               (c) =>
                 c
                   .args(document, { name: "id", type: "string", required: true })
-                  .flags({ name: "output", type: "string", required: true })
+                  .flags({ output: { type: "string", required: true } })
                   .action(async ({ args, flags }) =>
                     (await documents()).attachmentsExport(args.document, args.id, flags.output),
                   ),
@@ -171,36 +169,32 @@ export const app = new Crust("pop", {
       (c) =>
         c
           .args(source)
-          .flags(
-            {
-              name: "brief",
+          .flags({
+            brief: {
               type: "string",
               description: "What the pop should do; saved in BRIEF.md for your agent",
             },
-            {
-              name: "title",
+            title: {
               type: "string",
               description: "App title (defaults to directory name)",
             },
-            {
-              name: "category",
+            category: {
               type: "string",
               multiple: true,
-              choices: [...PopCategories],
+              choices: PopCategories,
               description: "Catalog category; repeat for a second category",
             },
-            { name: "author", type: "string", description: "Author name (default: Anonymous)" },
-            {
-              name: "description",
+            author: { type: "string", description: "Author name (default: Anonymous)" },
+            description: {
               type: "string",
               description: "App description (default: A pop mini app.)",
             },
-            {
-              name: "yes",
+            yes: {
               type: "boolean",
+              negatable: true,
               description: "Skip prompts and agent launch; use defaults for missing metadata",
             },
-          )
+          })
           .action(async ({ args, flags, stdout }) => {
             const destination = await (await import("./init")).initProject(args.source, flags);
             stdout(`Created ${destination}. Run bun install in that directory, then bun run dev.`);
@@ -226,10 +220,11 @@ export const app = new Crust("pop", {
       c
         .args(source)
         .flags({
-          name: "port",
-          type: "number",
-          default: 5173,
-          description: "HTTP port (0–65535; 0 chooses an available port)",
+          port: {
+            type: "number",
+            default: 5173,
+            description: "HTTP port (0–65535; 0 chooses an available port)",
+          },
         })
         .action(async ({ args, flags }) => {
           if (!Number.isInteger(flags.port) || flags.port < 0 || flags.port > 65535)
@@ -276,20 +271,18 @@ export const app = new Crust("pop", {
   .add(
     defineCommand("create", { description: "Create a writable document from a template" }, (c) =>
       c
-        .flags(
-          {
-            name: "from",
+        .flags({
+          from: {
             type: "string",
             required: true,
             description: "Template to copy: a slug from pop templates, or a template .pop path",
           },
-          {
-            name: "output",
+          output: {
             type: "string",
             required: true,
             description: "Path for the new writable document; .pop is added if it is missing",
           },
-        )
+        })
         // As the app's save panel does: a document's name ends in .pop.
         .action(async ({ flags }) =>
           console.log(
@@ -311,10 +304,12 @@ export const app = new Crust("pop", {
       c
         .args({ name: "document", type: "string", description: "Path to a .pop document" })
         .flags({
-          name: "browser",
-          type: "boolean",
-          description:
-            "Open an independent browser copy with local autosave; omit the file to list copies",
+          browser: {
+            type: "boolean",
+            negatable: true,
+            description:
+              "Open an independent browser copy with local autosave; omit the file to list copies",
+          },
         })
         .action(async ({ args, flags }) => {
           if (flags.browser) return (await import("./browser")).openBrowser(args.document);
@@ -335,9 +330,11 @@ export const app = new Crust("pop", {
         c
           .args(document)
           .flags({
-            name: "json",
-            type: "boolean",
-            description: "Print the complete machine-readable description",
+            json: {
+              type: "boolean",
+              negatable: true,
+              description: "Print the complete machine-readable description",
+            },
           })
           .action(async ({ args, flags }) =>
             (await documents()).describe(args.document, flags.json === true),
@@ -354,9 +351,10 @@ export const app = new Crust("pop", {
           description: "Command name from pop describe",
         })
         .flags({
-          name: "args",
-          type: "string",
-          description: "Command arguments as a JSON object (default {})",
+          args: {
+            type: "string",
+            description: "Command arguments as a JSON object (default {})",
+          },
         })
         .action(async ({ args, flags }) =>
           (await documents()).call(args.document, args.command, flags.args ?? "{}"),
@@ -392,10 +390,12 @@ export const app = new Crust("pop", {
       c
         .args(document)
         .flags({
-          name: "snapshot",
-          type: "boolean",
-          description:
-            "Print the schema, version, value and colors ({schema, defaults, version, value, theme})",
+          snapshot: {
+            type: "boolean",
+            negatable: true,
+            description:
+              "Print the schema, version, value and colors ({schema, defaults, version, value, theme})",
+          },
         })
         .action(async ({ args, flags }) =>
           (await documents()).get(args.document, flags.snapshot === true),
@@ -409,16 +409,15 @@ export const app = new Crust("pop", {
       (c) =>
         c
           .args(document)
-          .flags(
-            {
-              name: "op",
+          .flags({
+            op: {
               type: "string",
               multiple: true,
               required: true,
               description: "Operation object as JSON",
             },
-            attachFlag,
-          )
+            attach,
+          })
           .action(async ({ args, flags }) =>
             (await documents()).apply(args.document, flags.op, flags.attach),
           ),
@@ -431,15 +430,14 @@ export const app = new Crust("pop", {
       (c) =>
         c
           .args(document)
-          .flags(
-            {
-              name: "ops",
+          .flags({
+            ops: {
               type: "string",
               required: true,
               description: "Array of operations as JSON",
             },
-            attachFlag,
-          )
+            attach,
+          })
           .action(async ({ args, flags }) =>
             (await documents()).batch(args.document, flags.ops, flags.attach),
           ),
@@ -461,10 +459,11 @@ export const app = new Crust("pop", {
             description: "JSON file holding the new value",
           })
           .flags({
-            name: "path",
-            type: "string",
-            description:
-              "Where to replace, as a JSON path (default: the whole document), e.g. '[\"rows\"]'",
+            path: {
+              type: "string",
+              description:
+                "Where to replace, as a JSON path (default: the whole document), e.g. '[\"rows\"]'",
+            },
           })
           .action(async ({ args, flags }) =>
             (await documents()).importValue(args.document, args.file, flags.path),
@@ -486,21 +485,19 @@ export const app = new Crust("pop", {
       (c) =>
         c
           .args(document)
-          .flags(
-            {
-              name: "format",
+          .flags({
+            format: {
               type: "string",
               choices: ExportFormats,
               required: true,
               description: "Export format: png or pdf",
             },
-            {
-              name: "output",
+            output: {
               type: "string",
               required: true,
               description: "Destination file",
             },
-          )
+          })
           .action(async ({ args, flags }) =>
             (await documents()).exportDocument(args.document, flags.format, flags.output),
           ),
@@ -510,9 +507,16 @@ export const app = new Crust("pop", {
     defineCommand(
       "theme",
       { description: "Inspect, override and share a document's palette" },
-      (c) => c.add(theme.get).add(theme.set).add(theme.reset).add(theme.export).add(theme.import),
+      (c) => c.add(theme.get, theme.set, theme.reset, theme.export, theme.import),
     ),
   )
   .extend(
-    skill({ name: skillName, extras: skillExtras, defaultScope: "global", autoUpdate: false }),
+    defineExtension("pop:skill-usage").sections(() =>
+      [[], ["skills"]].map((command) => ({
+        command,
+        title: "Agent skills",
+        body: "Run pop skills or pop skill to install. See pop skills install --help for options.",
+      })),
+    ),
+    skills({ name: skillName, extras: skillExtras, defaultScope: "global", autoUpdate: false }),
   );

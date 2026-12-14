@@ -30,11 +30,9 @@
         "pop": "src/cli/cli.ts",
       },
       "dependencies": {
-        "@crustjs/core": "0.5.4",
-        "@crustjs/extensions": "0.5.4",
-        "@crustjs/prompts": "0.2.6",
-        "@crustjs/skills": "0.5.4",
+        "@crustjs/prompts": "0.6.0",
         "@sveltejs/vite-plugin-svelte": "7.3.1",
+        "crustjs": "0.9.0",
         "magic-string": "1.4.3",
         "periscopic": "4.0.3",
         "postcss": "8.5.6",
@@ -101,21 +99,17 @@
 
     "@cloudflare/workers-types": ["@cloudflare/workers-types@4.20251106.1", "", {}, "sha512-+oD+w4K9VYMb1/d3lQ4A7GIV7Im6xpwaCRAXSUSeYKWw5LSQSpai1kJXh7LGIVE9HnJv9gXKpjaMSgcffW4Igw=="],
 
-    "@crustjs/core": ["@crustjs/core@0.5.4", "", { "dependencies": { "@crustjs/utils": "^0.2.2" }, "peerDependencies": { "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-/+z5abfCYVlfWlyqAy2aAilOaxwL//sFAvPpgwEnLbrN12USKT/ElBXmtjg9/K8SKmOnLvrouzA6J3rdDOlyMA=="],
+    "@crustjs/format": ["@crustjs/format@0.1.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-y8bxdR+jVZ0iyUMhcL8p1ahpegD9fPI7PYTf3sGdvWzrN9iDDm2ZtAGin9eZ9+jGKYtJzQEs/S/UEZeHSbWXXw=="],
 
-    "@crustjs/extensions": ["@crustjs/extensions@0.5.4", "", { "dependencies": { "@crustjs/store": "^0.4.4", "@crustjs/style": "^0.3.6", "@crustjs/utils": "^0.2.2" }, "peerDependencies": { "@crustjs/core": "^0.5.4", "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-AQE/HAs6oQm89wlYifGDNm9Sxf+bczC12Fyqqu475bDv53Qm1LmY5GPRM52YnXTbBY22UjOxKo1q9HIwwsy4XA=="],
+    "@crustjs/progress": ["@crustjs/progress@0.4.1", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-O8sdb7KzkhlyqWpG/bTT3wbSPRXWlDxv4wzPgNo9QmEWgc0RzAaMs6RBZAlnmtw8GjLQtVc1cowhv0sBGPzc+g=="],
 
-    "@crustjs/progress": ["@crustjs/progress@0.1.5", "", { "dependencies": { "@crustjs/style": "^0.3.6", "@crustjs/utils": "^0.2.2" }, "peerDependencies": { "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-7MyL4wJ5d5n/wND7DevBRGJ6J+ziT1bLR850FSI0UpihS6L1r1s/FSGmsJF2ubzNztDTlQKxVB8Ie80nr/gTYg=="],
+    "@crustjs/prompts": ["@crustjs/prompts@0.6.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-HRIlayzPuRicSjkyRnkOWNartkuzzAouczz6IAYsp+Uz4Wm9/8kdqQaVotea6hy+gMVxJ5AJsLR7Y6NB1C8aKA=="],
 
-    "@crustjs/prompts": ["@crustjs/prompts@0.2.6", "", { "dependencies": { "@crustjs/style": "^0.3.6", "@crustjs/utils": "^0.2.2" }, "peerDependencies": { "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-4X6o/vatsp6ft+gSex13xFeO5D/t2ePcliZczg1C2kV3Uw1ffPBsCozoBG9sgoCLIYPJuAelWK9jckkyof2XZA=="],
+    "@crustjs/store": ["@crustjs/store@0.8.0", "", { "dependencies": { "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-GBlhssICc+vm+o82TMnJAPMW0Kg/nt83j/qIzfXt/4IUJb4wTEwzjW/xvvMUkV323ZPSd8SrkcfCqhav3wJ8fw=="],
 
-    "@crustjs/skills": ["@crustjs/skills@0.5.4", "", { "dependencies": { "@crustjs/progress": "^0.1.5", "@crustjs/prompts": "^0.2.6", "@crustjs/style": "^0.3.6", "@crustjs/utils": "^0.2.2" }, "peerDependencies": { "@crustjs/core": "^0.5.4", "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-Q0UM6eb4a1Kq12DM/0rO/rULINJccF5qc4wJUuGULduJUkH7RwtIbt4RjqmenpuH3zWLCYYHhC4Ci7iMPwmI1Q=="],
+    "@crustjs/style": ["@crustjs/style@0.7.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-RDgOTUlVtMNYqq0fki8CmoWQClWxT4MHOsEbLZsd6M1+PbZs/yrz8fW+mSxeamU8zneqBaROaWcrHG/ZXC3+zQ=="],
 
-    "@crustjs/store": ["@crustjs/store@0.4.4", "", { "dependencies": { "@crustjs/utils": "^0.2.2" }, "peerDependencies": { "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-1QsPZDFXnMYAMpTPexjLVrAwXOJJUVqCiyikt6/PwftSypyBiT1JPA347yzBQhnqwJJsn/yFMTcjqlLQ7064cg=="],
-
-    "@crustjs/style": ["@crustjs/style@0.3.6", "", { "peerDependencies": { "typescript": "^7.0.0" }, "optionalPeers": ["typescript"] }, "sha512-49iRAWUYTL2NJUTVFJkOQbWgWclRMM44R6a7gQ1UasTz6i3Sad1xCqseCA8LrH6lwNatluXr3pv+rUCJQkK9Fg=="],
-
-    "@crustjs/utils": ["@crustjs/utils@0.2.2", "", {}, "sha512-hPDqqHpdekLi8nU/eqQf0fsAbkjsBzGntTcQdypElinREA+tC2iC8JnXPsf8iKYWNogmJJ2tyqGzTXZrk431Kg=="],
+    "@crustjs/utils": ["@crustjs/utils@0.5.1", "", {}, "sha512-hRgh/f3MZEWIowevdP8atFnXz+SV/rV1QevS0/SW+LcxiqM06jTKyM6G1dQsFO53+g6wyecNOsPKitfEZwDPFw=="],
 
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
@@ -380,6 +374,8 @@
     "cookie": ["cookie@1.1.1", "", {}, "sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ=="],
 
     "core-util-is": ["core-util-is@1.0.3", "", {}, "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ=="],
+
+    "crustjs": ["crustjs@0.9.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/progress": "^0.4.1", "@crustjs/prompts": "^0.6.0", "@crustjs/store": "^0.8.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-LfguC7FUs9djcNBrxMcxwTun4S0YW+sSgUPJqncBD3184KHfv3dMYG/phWfWzMoUPdu6odfi/LuMcCt+yCX8zg=="],
 
     "d3": ["d3@7.9.0", "", { "dependencies": { "d3-array": "3", "d3-axis": "3", "d3-brush": "3", "d3-chord": "3", "d3-color": "3", "d3-contour": "4", "d3-delaunay": "6", "d3-dispatch": "3", "d3-drag": "3", "d3-dsv": "3", "d3-ease": "3", "d3-fetch": "3", "d3-force": "3", "d3-format": "3", "d3-geo": "3", "d3-hierarchy": "3", "d3-interpolate": "3", "d3-path": "3", "d3-polygon": "3", "d3-quadtree": "3", "d3-random": "3", "d3-scale": "4", "d3-scale-chromatic": "3", "d3-selection": "3", "d3-shape": "3", "d3-time": "3", "d3-time-format": "4", "d3-timer": "3", "d3-transition": "3", "d3-zoom": "3" } }, "sha512-e1U46jVP+w7Iut8Jt8ri1YsPOvFpg46k+K8TpCb0P+zjCkjkPnV7WzfDJzMHy1LnA+wj5pLT1wjO901gLXeEhA=="],
 

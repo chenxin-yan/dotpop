@@ -1,4 +1,4 @@
-import { input, select, resolvePromptIO, type PromptIO } from "@crustjs/prompts";
+import { canPrompt, input, select, type TerminalIO } from "@crustjs/prompts";
 
 const handoff =
   "Read pop.ts, AGENTS.md, BRIEF.md, and the local pop authoring/design skills. Build the pop described in BRIEF.md, adapting the checklist starter to its purpose. Update the title, description, and categories in pop.ts to match what you build; the user can edit them later. Install dependencies with bun install, implement the app, then run bun run check and bun run build.";
@@ -18,9 +18,8 @@ function installedAgents() {
   });
 }
 
-export async function offerAgentLaunch(destination: string, yes = false, streams?: PromptIO) {
-  const io = resolvePromptIO(streams);
-  if (yes || process.env.CI || !io.input.isTTY || !io.output.isTTY) return;
+export async function offerAgentLaunch(destination: string, yes = false, io?: TerminalIO) {
+  if (yes || process.env.CI || !canPrompt(io)) return;
   try {
     const agents = installedAgents();
     const selected = await select(
@@ -72,7 +71,7 @@ export async function offerAgentLaunch(destination: string, yes = false, streams
       };
     }
     if (!agent) throw new Error("Agent executable is unavailable");
-    io.output.write(`Launching ${agent.label} in ${destination}\n`);
+    (io?.output ?? process.stderr).write(`Launching ${agent.label} in ${destination}\n`);
     // Pass arguments directly, never through a shell. The user's brief stays in
     // BRIEF.md, and each agent retains its own trust and permission settings.
     const child = Bun.spawn([agent.path, ...agent.args], {

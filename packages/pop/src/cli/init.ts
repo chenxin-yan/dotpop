@@ -1,4 +1,4 @@
-import { input, resolvePromptIO, type PromptIO } from "@crustjs/prompts";
+import { canPrompt, input, type TerminalIO } from "@crustjs/prompts";
 import type { Category as PopCategory, AppMetadata } from "../wire/app.generated";
 import { execute } from "./engine";
 import { ManifestText } from "../schema/constants";
@@ -24,7 +24,7 @@ function setField(pop: string, key: string, value: string) {
   return pop.replace(line, () => `  ${key}: ${value},`);
 }
 
-export async function initProject(target: string, options: InitOptions = {}, streams?: PromptIO) {
+export async function initProject(target: string, options: InitOptions = {}, io?: TerminalIO) {
   const destination = resolve(target);
   const existing = await lstat(destination).catch((error) => {
     if (error.code !== "ENOENT") throw error;
@@ -42,8 +42,7 @@ export async function initProject(target: string, options: InitOptions = {}, str
     await execute({ method: "validateMetadata", metadata: value });
   };
   await checkMetadata(candidate);
-  const io = resolvePromptIO(streams);
-  const interactive = !options.yes && !process.env.CI && io.input.isTTY && io.output.isTTY;
+  const interactive = !options.yes && !process.env.CI && canPrompt(io);
 
   async function text(
     message: string,

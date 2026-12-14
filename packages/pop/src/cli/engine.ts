@@ -30,7 +30,7 @@ export function findEngine(): Promise<string> {
 /** The permanent engine preflight refusal: exit 2, before touching a document. */
 export class ExitStatus extends Error {
   constructor(
-    readonly code: number,
+    readonly exitCode: number,
     message = "",
   ) {
     super(message);

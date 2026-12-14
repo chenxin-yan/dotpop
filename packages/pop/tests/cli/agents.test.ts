@@ -26,7 +26,7 @@ for (const scenario of ["codex", "claude", "gemini", "opencode", "custom", "none
       const resultFile = join(root, scenario + ".json");
       const script = `
         import {offerAgentLaunch} from ${JSON.stringify(resolve("packages/pop/src/cli/agents.ts"))};
-        import {createPromptIO} from ${JSON.stringify(resolve("packages/pop/node_modules/@crustjs/prompts/dist/testing.js"))};
+        import {createPromptIO} from ${JSON.stringify(import.meta.resolve("@crustjs/prompts/testing"))};
         import {PassThrough} from "node:stream";
         const scenario=${JSON.stringify(scenario)};
         const tty=createPromptIO({isTTY:scenario!=="non-tty"});

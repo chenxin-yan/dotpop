@@ -17,14 +17,15 @@ test.if(nightly)("update checks are interactive, cached, optional, and soft-fail
       const home = join(root, scenario);
       await mkdir(home);
       const script = `
-        import {Crust} from ${JSON.stringify(resolve("packages/pop/node_modules/@crustjs/core/dist/index.js"))};
+        import {Crust} from ${JSON.stringify(import.meta.resolve("crustjs"))};
         import {interactiveUpdates} from ${JSON.stringify(resolve("packages/pop/src/cli/updates.ts"))};
         Object.defineProperty(process.stdout,"isTTY",{value:${scenario !== "piped"}});
         Object.defineProperty(process.stderr,"isTTY",{value:${scenario !== "stderr-piped"}});
         let calls=0;
         globalThis.fetch=async()=>{calls++;${scenario === "offline" ? 'throw Error("offline")' : 'return Response.json({"dist-tags":{latest:"999.0.0"}})'}};
         const app=new Crust("probe",{version:"1.1.0"}).extend(interactiveUpdates()).action(({stdout})=>stdout('{"ok":true}'));
-        await app.execute({argv:[]});await app.execute({argv:[]});
+        const io={stdout:process.stdout,stderr:process.stderr};
+        await app.execute({argv:[],io});await app.execute({argv:[],io});
         if(calls!==${["notice", "offline"].includes(scenario) ? 1 : 0})throw Error("Unexpected registry activity: "+calls);
       `;
       const result = await exec([process.execPath, "-e", script], {

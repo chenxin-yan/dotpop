@@ -1,4 +1,4 @@
-import { writeSkills } from "@crustjs/skills";
+import { writeSkills } from "crustjs/skills";
 import { fileURLToPath } from "node:url";
 import { app, cliVersion, skillExtras, skillName } from "./app";
 

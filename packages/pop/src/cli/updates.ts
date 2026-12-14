@@ -1,5 +1,5 @@
-import { defineExtension, defineExtensionId } from "@crustjs/core";
-import { updateNotifier } from "@crustjs/extensions";
+import { defineExtension } from "crustjs";
+import { updateNotifier } from "crustjs/extensions";
 import { cliPackage } from "./paths";
 
 /** Keep registry/cache activity out of machine-readable and unattended runs. */
@@ -10,7 +10,7 @@ export function interactiveUpdates() {
     process.env.CI ||
     process.env.POP_NO_UPDATE_CHECK === "1"
   )
-    return defineExtension(defineExtensionId("pop:updates"));
+    return defineExtension("pop:updates");
   return updateNotifier({
     packageName: cliPackage,
     timeoutMs: 1_000,
