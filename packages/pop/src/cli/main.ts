@@ -1,4 +1,4 @@
-import { defineExtension } from "crustjs";
+import { defineExtension, execute } from "crustjs";
 import { app } from "./app";
 import { isGlobalInstall } from "./paths";
 import { interactiveUpdates } from "./updates";
@@ -25,6 +25,6 @@ const engineExit = defineExtension("pop:engine-exit").onError(async (error, { st
 
 const argv = process.argv.slice(2);
 
-await app
-  .extend(globalSkills, engineExit, interactiveUpdates())
-  .execute({ argv: argv.length ? argv : ["--help"] });
+await execute(app.extend(globalSkills, engineExit, interactiveUpdates()), {
+  argv: argv.length ? argv : ["--help"],
+});

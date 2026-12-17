@@ -103,6 +103,64 @@ async function globalCopy(bun: string) {
 
 const repositoryCli = resolve("packages/pop");
 
+test.if(nightly)("project skill selectors validate before linking and follow node_modules upgrades", async () => {
+  const root = await mkdtemp(join(tmpdir(), "hsl-skill-project-"));
+  try {
+    const { home, project, run } = await sandbox(root);
+    await mkdir(join(home, ".aider-desk"));
+    const pinned = join(project, "node_modules/@hitslop/pop");
+    const first = join(root, "first");
+    await buildSkills(join(first, ".crust/root/skills"));
+    await mkdir(join(project, "node_modules/@hitslop"), { recursive: true });
+    await symlink(first, pinned);
+    const shared = join(project, ".agents/skills");
+    const install = (...args: string[]) => run(repositoryCli, "skill", "--scope=project", ...args);
+    const help = await install("--help");
+    expect(help.stdout).toContain("--agent");
+    expect(help.stdout).toContain("--skill");
+    for (const args of [
+      ["--skill", "pop", "--skill=missing"],
+      ["--agent", "claude-code", "--agent=missing"],
+      ["--all", "--skill=pop"],
+      ["--all", "--agent=claude-code"],
+    ]) expect((await install(...args)).code).not.toBe(0);
+    for (const selector of ["--skill=pop", "--agent=claude-code"])
+      expect((await run(repositoryCli, "skills", "repair", "--scope=project", selector)).code).not.toBe(0);
+    await expect(lstat(shared)).rejects.toMatchObject({ code: "ENOENT" });
+
+    const result = await install("--skill", "pop", "--skill=pop-cli", "--agent", "claude-code", "--agent=windsurf");
+    expect(result.code, result.stderr).toBe(0);
+    const link = join(shared, "pop-cli");
+    const target = "../../node_modules/@hitslop/pop/.crust/root/skills/pop-cli";
+    expect(await readlink(link)).toBe(target);
+    for (const agent of [".claude", ".windsurf"])
+      expect(await realpath(join(project, agent, "skills/pop"))).toBe(await realpath(join(shared, "pop")));
+    await expect(lstat(join(project, ".aider-desk"))).rejects.toMatchObject({ code: "ENOENT" });
+    await expect(lstat(join(shared, "pop-design"))).rejects.toMatchObject({ code: "ENOENT" });
+
+    const next = join(root, "next");
+    await cp(first, next, { recursive: true });
+    const skill = join(next, ".crust/root/skills/pop-cli/SKILL.md");
+    await writeFile(skill, (await readFile(skill, "utf8")) + "\nUpgraded skill.\n");
+    await rm(pinned);
+    await symlink(next, pinned);
+    expect(await readlink(link)).toBe(target);
+    expect(await readFile(join(link, "SKILL.md"), "utf8")).toContain("Upgraded skill.");
+
+    const uninstall = (...args: string[]) => run(repositoryCli, "skills", "uninstall", "--scope", "project", ...args);
+    expect((await uninstall("--skill=pop", "--skill=missing")).code).not.toBe(0);
+    expect((await uninstall("--agent=claude-code")).code).not.toBe(0);
+    expect((await uninstall("--all", "--skill=pop")).code).not.toBe(0);
+    await access(join(shared, "pop"));
+    expect((await uninstall("--skill=pop")).code).toBe(0);
+    await expect(lstat(join(shared, "pop"))).rejects.toMatchObject({ code: "ENOENT" });
+    await expect(lstat(join(project, ".claude/skills/pop"))).rejects.toMatchObject({ code: "ENOENT" });
+    expect(await readlink(link)).toBe(target);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test.if(nightly)("agent skills link to the global CLI and follow its upgrades", async () => {
   const root = await mkdtemp(join(tmpdir(), "hsl-skill-global-"));
   try {
