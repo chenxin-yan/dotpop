@@ -30,9 +30,9 @@
         "pop": "src/cli/cli.ts",
       },
       "dependencies": {
-        "@crustjs/prompts": "0.6.0",
+        "@crustjs/prompts": "0.7.0",
         "@sveltejs/vite-plugin-svelte": "7.3.1",
-        "crustjs": "0.11.0",
+        "crustjs": "0.12.0",
         "magic-string": "1.4.3",
         "periscopic": "4.0.3",
         "postcss": "8.5.6",
@@ -101,15 +101,15 @@
 
     "@crustjs/format": ["@crustjs/format@0.1.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-y8bxdR+jVZ0iyUMhcL8p1ahpegD9fPI7PYTf3sGdvWzrN9iDDm2ZtAGin9eZ9+jGKYtJzQEs/S/UEZeHSbWXXw=="],
 
-    "@crustjs/progress": ["@crustjs/progress@0.4.1", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-O8sdb7KzkhlyqWpG/bTT3wbSPRXWlDxv4wzPgNo9QmEWgc0RzAaMs6RBZAlnmtw8GjLQtVc1cowhv0sBGPzc+g=="],
+    "@crustjs/progress": ["@crustjs/progress@0.4.2", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-0fHyUhKS3i8kSQ4ung/2sd3gv/fZWCucamDPgGGDKZ6OJjqTFHGLUT6RMBtcKqu1x35RJrWRAobk102t0sNhBQ=="],
 
-    "@crustjs/prompts": ["@crustjs/prompts@0.6.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-HRIlayzPuRicSjkyRnkOWNartkuzzAouczz6IAYsp+Uz4Wm9/8kdqQaVotea6hy+gMVxJ5AJsLR7Y6NB1C8aKA=="],
+    "@crustjs/prompts": ["@crustjs/prompts@0.7.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-rJehE2BacVULLSfJHMRGeU3nUsLvVuseBSO+t7NnOwNFuNKsyw+mucJPGmzlmLAHZpvGQnV9MkInVjsaJiNl4Q=="],
 
-    "@crustjs/store": ["@crustjs/store@0.8.0", "", { "dependencies": { "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-GBlhssICc+vm+o82TMnJAPMW0Kg/nt83j/qIzfXt/4IUJb4wTEwzjW/xvvMUkV323ZPSd8SrkcfCqhav3wJ8fw=="],
+    "@crustjs/store": ["@crustjs/store@0.8.1", "", { "dependencies": { "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-IGc7uo7hsRHpVOhWx2rUUABZSw+yKo0LrL9eFh5JSje3Zr354FJYdi/ANNWH94T4cttPT63rH+XTmBkbrBSUIw=="],
 
     "@crustjs/style": ["@crustjs/style@0.7.0", "", { "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-RDgOTUlVtMNYqq0fki8CmoWQClWxT4MHOsEbLZsd6M1+PbZs/yrz8fW+mSxeamU8zneqBaROaWcrHG/ZXC3+zQ=="],
 
-    "@crustjs/utils": ["@crustjs/utils@0.5.1", "", {}, "sha512-hRgh/f3MZEWIowevdP8atFnXz+SV/rV1QevS0/SW+LcxiqM06jTKyM6G1dQsFO53+g6wyecNOsPKitfEZwDPFw=="],
+    "@crustjs/utils": ["@crustjs/utils@0.6.0", "", {}, "sha512-+fkrm7e2qB0zXhDPg8c6N1g8IHm45Qn1XGKUnkyEH+NjY1JGjnd6INtsudnxEQ5rhx7GO4ZmboxKOQxo6M2cKw=="],
 
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
@@ -375,7 +375,7 @@
 
     "core-util-is": ["core-util-is@1.0.3", "", {}, "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ=="],
 
-    "crustjs": ["crustjs@0.11.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/progress": "^0.4.1", "@crustjs/prompts": "^0.6.0", "@crustjs/store": "^0.8.0", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.5.1" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-MfeHE39s0pyYsfKcEmxG8z2IrI0x7EWn6N8lRFDxChOIlcLPJ+8u0bQr4eSSY9DdjVIvQTiXpU8nTKD+n5Cc6A=="],
+    "crustjs": ["crustjs@0.12.0", "", { "dependencies": { "@crustjs/format": "^0.1.0", "@crustjs/progress": "^0.4.2", "@crustjs/prompts": "^0.7.0", "@crustjs/store": "^0.8.1", "@crustjs/style": "^0.7.0", "@crustjs/utils": "^0.6.0" }, "peerDependencies": { "typescript": ">=5.9.0" }, "optionalPeers": ["typescript"] }, "sha512-WMGeUAF+XDdbjMhSUQcsBYGKCWEfQ4OwbO4MbFFVohrD4zDLtFiYuAkNxUGDoxMpZjtsOh0WEzJhdxe206hgrg=="],
 
     "d3": ["d3@7.9.0", "", { "dependencies": { "d3-array": "3", "d3-axis": "3", "d3-brush": "3", "d3-chord": "3", "d3-color": "3", "d3-contour": "4", "d3-delaunay": "6", "d3-dispatch": "3", "d3-drag": "3", "d3-dsv": "3", "d3-ease": "3", "d3-fetch": "3", "d3-force": "3", "d3-format": "3", "d3-geo": "3", "d3-hierarchy": "3", "d3-interpolate": "3", "d3-path": "3", "d3-polygon": "3", "d3-quadtree": "3", "d3-random": "3", "d3-scale": "4", "d3-scale-chromatic": "3", "d3-selection": "3", "d3-shape": "3", "d3-time": "3", "d3-time-format": "4", "d3-timer": "3", "d3-transition": "3", "d3-zoom": "3" } }, "sha512-e1U46jVP+w7Iut8Jt8ri1YsPOvFpg46k+K8TpCb0P+zjCkjkPnV7WzfDJzMHy1LnA+wj5pLT1wjO901gLXeEhA=="],
 

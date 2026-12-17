@@ -6,9 +6,9 @@
     "pop": "src/cli/cli.ts"
   },
   "dependencies": {
-    "@crustjs/prompts": "0.6.0",
+    "@crustjs/prompts": "0.7.0",
     "@sveltejs/vite-plugin-svelte": "7.3.1",
-    "crustjs": "0.11.0",
+    "crustjs": "0.12.0",
     "magic-string": "1.4.3",
     "periscopic": "4.0.3",
     "postcss": "8.5.6",

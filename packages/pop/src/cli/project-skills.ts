@@ -9,7 +9,8 @@ import { join } from "node:path";
 import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 
-/** Preserve the node_modules path: Bun may swap the symlink's target on an upgrade. */
+/** Link through the project's node_modules even when a different CLI copy is running.
+ * Crust's skills command preserves that path only for its own installation. */
 export async function projectSkills(argv: string[]): Promise<boolean> {
   if (argv.some((a) => a === "--help" || a === "-h")) return false;
   const project =

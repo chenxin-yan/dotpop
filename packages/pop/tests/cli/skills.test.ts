@@ -138,6 +138,18 @@ test.if(nightly)("project skill selectors validate before linking and follow nod
     await expect(lstat(join(project, ".aider-desk"))).rejects.toMatchObject({ code: "ENOENT" });
     await expect(lstat(join(shared, "pop-design"))).rejects.toMatchObject({ code: "ENOENT" });
 
+    // A working link into the package store would still pin this version after an upgrade.
+    const agentLink = join(project, ".claude/skills/pop-cli");
+    for (const path of [link, agentLink]) {
+      await rm(path);
+      await symlink(join(first, ".crust/root/skills/pop-cli"), path);
+    }
+    const repaired = await run(repositoryCli, "skills", "repair", "--scope=project");
+    expect(repaired.code, repaired.stderr).toBe(0);
+    expect(await readlink(link)).toBe(target);
+    expect(await readlink(agentLink)).toBe("../../.agents/skills/pop-cli");
+    await expect(lstat(join(shared, "pop-design"))).rejects.toMatchObject({ code: "ENOENT" });
+
     const next = join(root, "next");
     await cp(first, next, { recursive: true });
     const skill = join(next, ".crust/root/skills/pop-cli/SKILL.md");
